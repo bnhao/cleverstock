@@ -12,15 +12,24 @@ npm run dev     # http://localhost:3000
 npm run build   # production build; check the route table it prints
 ```
 
-## Your first exercise: the hero
+## Before launch
 
-1. Open `src/components/Hero.tsx` and read the comment block.
-2. Build the hero using the copy in `src/content/site.ts`.
-3. Add a real screenshot at `public/screenshots/staff-dashboard.png`.
-4. Run `npm run build`. In the route table, `/` should be marked `○ (Static)`.
-   That symbol means Next.js rendered the page to HTML once at build time.
-   If it ever shows `ƒ (Dynamic)`, something made the page per-request; find out what.
-5. Push your branch and ask for a review.
+- [ ] Buy the domain and set `brand.contactEmail` in `src/content/site.ts`.
+- [ ] Create CleverStock's own Supabase project, run `supabase/leads.sql`, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel (see `.env.example`).
+- [ ] Add Chè Bông's real quote and 2 or 3 real numbers to `caseStudy` (hidden until filled).
+- [ ] Confirm the prices in `pricing`.
+- [ ] Have the privacy page checked against PIPEDA.
+- [ ] Optional: replace the drawn phone in `PhoneMockup.tsx` with a real screenshot using demo data.
+
+Every place that needs you is marked `TODO(Mark)`: `grep -rn "TODO(Mark)" src`.
+
+## How it's built
+
+- Every section except the demo form is a Server Component, so the page is
+  pre-rendered to static HTML (`○ (Static)` in the build output).
+- `DemoForm.tsx` is the only client component. It posts to the Server Action
+  in `src/app/actions/requestDemo.ts`, which validates input again on the
+  server and inserts into the `leads` table with a server-only key.
 
 ## Where things go
 
@@ -29,5 +38,7 @@ npm run build   # production build; check the route table it prints
 | `src/content/site.ts` | All page copy. Edit words here, not in components. |
 | `src/components/` | One component per page section. |
 | `src/app/page.tsx` | The order of sections. |
+| `src/app/actions/` | Server Actions (code that only runs on the server). |
+| `supabase/leads.sql` | The leads table for demo requests. |
 | `src/app/globals.css` | Brand colours and font as Tailwind tokens. |
-| `public/screenshots/` | Product screenshots (demo data only, never live shop numbers). |
+| `public/` | Images: Chè Bông logo and bowl (used with permission). |
