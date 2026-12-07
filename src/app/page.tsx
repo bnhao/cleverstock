@@ -1,21 +1,35 @@
+import { CaseStudy } from "@/components/CaseStudy";
+import { DemoForm } from "@/components/DemoForm";
+import { Faq } from "@/components/Faq";
+import { Features } from "@/components/Features";
 import { Hero } from "@/components/Hero";
+import { HowItWorks } from "@/components/HowItWorks";
+import { Pricing } from "@/components/Pricing";
+import { Problem } from "@/components/Problem";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { TrustStrip } from "@/components/TrustStrip";
 
 /**
- * The page is just an ordered list of sections, like the plan doc.
- * Each section is its own component so you can build, review and reorder
- * them one at a time. Uncomment each line as you build that section.
+ * The page is just an ordered list of sections, matching the plan doc.
+ * Reordering the page = reordering these lines.
  */
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      {/* <TrustStrip />    Phase 1: "Running daily at Chè Bông" + Works with Clover */}
-      {/* <Problem />       Phase 1: three pain cards */}
-      {/* <HowItWorks />    Phase 1: id="how-it-works", three steps with screenshots */}
-      {/* <Features />      Phase 1: staff vs owner feature tiles */}
-      {/* <CaseStudy />     Phase 1: Chè Bông quote, photo, real numbers */}
-      {/* <Pricing />       Phase 1: per-store monthly + founding-shop deal */}
-      {/* <DemoForm />      Phase 1: id="demo", Server Action -> leads table */}
-    </main>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <TrustStrip />
+        <Problem />
+        <HowItWorks />
+        <Features />
+        <CaseStudy />
+        <Pricing />
+        <Faq />
+        <DemoForm />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -1,39 +1,41 @@
 import { hero } from "@/content/site";
+import { PhoneMockup } from "./PhoneMockup";
 
 /**
- * EXERCISE (Phase 1, step 2): build the hero.
- *
- * This is a Server Component: there is no "use client" at the top, so React
- * renders it to HTML on the server (at build time, since nothing here is
- * dynamic) and ships ZERO JavaScript for it. Before you add anything, answer
- * for yourself: which part of a hero would ever need JavaScript in the
- * browser? (Hint: links are just <a> tags.)
- *
- * What to build, top to bottom on mobile, side by side on desktop (md:):
- *   1. A small eyebrow line            -> hero.eyebrow
- *   2. The headline as the page's ONE <h1> -> hero.headline
- *   3. The sub-headline paragraph      -> hero.subheadline
- *   4. Two links styled as buttons     -> hero.primaryCta, hero.secondaryCta
- *        primary = filled (bg-brand), secondary = outlined
- *   5. The phone screenshot            -> hero.screenshot, using next/image
- *
- * Rules a senior reviewer will check:
- *   - Exactly one <h1> on the page (screen readers and Google use it as the title).
- *   - Use <Link> from "next/link" or <a>, never a <button> with onClick, for navigation.
- *   - <Image> needs width, height and a real alt text; add `priority` because the
- *     hero image is the first thing on screen (Next.js then preloads it).
- *   - Mobile first: write the phone layout with plain classes, then add md: classes.
- *   - No copy typed in this file. Every word comes from `hero`.
- *
- * Delete this comment block when you're done.
+ * Server Component: no "use client", so this renders to HTML at build time
+ * and ships zero JavaScript. Links are plain <a> tags; nothing here needs
+ * the browser to run code.
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      {/* TODO(Mark): replace this placeholder with steps 1 to 5 above. */}
-      <h1 id="hero-heading" className="text-4xl font-semibold tracking-tight">
-        {hero.headline}
-      </h1>
+    <section aria-labelledby="hero-heading" className="overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-16 md:grid-cols-[1.15fr_1fr] md:py-24">
+        <div>
+          <p className="mb-4 inline-block rounded-full bg-brand-soft px-3 py-1 text-sm font-medium text-brand">
+            {hero.eyebrow}
+          </p>
+          {/* The page's only <h1>: screen readers and Google treat it as the title. */}
+          <h1 id="hero-heading" className="text-4xl font-semibold tracking-tight text-balance md:text-6xl">
+            {hero.headline}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-muted text-pretty">{hero.subheadline}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={hero.primaryCta.href}
+              className="rounded-full bg-brand px-6 py-3 font-medium text-white shadow-sm hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              {hero.primaryCta.label}
+            </a>
+            <a
+              href={hero.secondaryCta.href}
+              className="rounded-full border border-stone-300 bg-white px-6 py-3 font-medium hover:border-ink"
+            >
+              {hero.secondaryCta.label}
+            </a>
+          </div>
+        </div>
+        <PhoneMockup />
+      </div>
     </section>
   );
 }
